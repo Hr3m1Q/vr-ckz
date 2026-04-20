@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rejestracja{% endblock %}
+
+{% block body %}
+<section class="auth-shell">
+    <div class="auth-card">
+        <h1>Rejestracja</h1>
+
+        {{ form_start(registrationForm, {attr: {class: 'auth-form'}}) }}
+            {{ form_row(registrationForm.email) }}
+            {{ form_row(registrationForm.plainPassword.first) }}
+            {{ form_row(registrationForm.plainPassword.second) }}
+
+            <button type="submit" class="btn btn-primary">Utworz konto</button>
+        {{ form_end(registrationForm) }}
+
+        <p class="auth-helper">
+            Masz juz konto? <a href="{{ path('app_login') }}">Przejdz do logowania</a>
+        </p>
+    </div>
+</section>
+{% endblock %}
+

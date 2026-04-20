@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Kurs - {{ slug|replace({'-': ' '})|title }}{% endblock %}
+
+{% block body %}
+<section class="container placeholder-page">
+    <h1>Tu bedzie kurs</h1>
+    <p>Przygotowywana sekcja kursu: <strong>{{ slug|replace({'-': ' '})|title }}</strong>.</p>
+    <a class="btn btn-primary" href="{{ path('app_courses') }}">Wroc do galerii</a>
+</section>
+{% endblock %}
+

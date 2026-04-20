@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CKZ VR - Galeria kursow{% endblock %}
+
+{% block body %}
+<section class="container section-heading">
+    <h1>Galeria kursow VR</h1>
+    <p>Wybierz kurs. Zarowno miniatura, jak i podpis przenosza do strony kursu.</p>
+</section>
+
+<section class="container course-grid">
+    {% for course in courses %}
+        <article class="course-card">
+            <a href="{{ path('app_course_show', {slug: course.slug}) }}" class="course-image-link" aria-label="{{ course.title }}">
+                <span class="course-thumb course-thumb--{{ course.tone }}">
+                    <span class="course-thumb__label">Podglad</span>
+                </span>
+            </a>
+            <h2>
+                <a href="{{ path('app_course_show', {slug: course.slug}) }}">{{ course.title }}</a>
+            </h2>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

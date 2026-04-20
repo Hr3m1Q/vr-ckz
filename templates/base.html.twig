@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}CKZ VR{% endblock %}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+        {% block stylesheets %}
+        {% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+
+        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
+        {% if frankenphpHotReload %}
+        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
+        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+        {% endif %}
+    </head>
+    <body>
+        <header class="site-header">
+            <h1 class="site-title">
+                <a href="{{ path('app_home') }}">CKZ VR</a>
+            </h1>
+
+            <div class="header-login">
+                <span class="login-icon" aria-hidden="true"></span>
+                {% if app.user %}
+                    <span class="login-text">{{ app.user.userIdentifier }}</span>
+                    <a href="{{ path('app_logout') }}">Wyloguj</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}">Logowanie</a>
+                    <a href="{{ path('app_register') }}">Rejestracja</a>
+                {% endif %}
+            </div>
+        </header>
+
+        <aside class="sidebar-panel" aria-label="Szybka nawigacja">
+            <a href="{{ path('app_home') }}">Start</a>
+            <a href="{{ path('app_courses') }}">Kursy VR</a>
+            <span>Laboratoria 3D</span>
+            <span>Scenariusze praktyk</span>
+            <span>Panel ucznia</span>
+        </aside>
+
+        <main class="app-main">
+            <section class="main-surface">
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="flash flash-{{ label }}">{{ message }}</div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% block body %}{% endblock %}
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>CENTRUM KSZTALCENIA ZAWODOWEGO VR</p>
+        </footer>
+    </body>
+</html>

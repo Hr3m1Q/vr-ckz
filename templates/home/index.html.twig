@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CKZ VR - Strona glowna{% endblock %}
+
+{% block body %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <p class="badge">Centrum ksztalcenia zawodowego w VR</p>
+            <h1>Nowoczesna nauka zawodow przez wirtualna rzeczywistosc</h1>
+            <p class="lead">
+                Pracownia VR laczy praktyke, bezpieczenstwo i nowoczesne technologie.
+                Zaloguj sie, aby uruchomic kursy i rozwijac umiejetnosci.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{{ path('app_register') }}">Zaloz konto</a>
+                <a class="btn btn-ghost" href="{{ path('app_login') }}">Zaloguj sie</a>
+            </div>
+        </div>
+
+        <div class="hero-preview" aria-label="Podglad makiety strony">
+            <div class="hero-mockup">
+                <div class="hero-mockup__top"></div>
+                <div class="hero-mockup__body">
+                    <div class="hero-mockup__menu"></div>
+                    <div class="hero-mockup__card"></div>
+                    <div class="hero-mockup__card hero-mockup__card--alt"></div>
+                    <div class="hero-mockup__strip"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container features">
+    <article>
+        <h2>Realne scenariusze</h2>
+        <p>Kursy odtwarzaja sytuacje z warsztatu, pracowni i hali produkcyjnej.</p>
+    </article>
+    <article>
+        <h2>Interaktywne zadania</h2>
+        <p>Uczen wykonuje kroki praktyczne i dostaje natychmiastowy feedback.</p>
+    </article>
+    <article>
+        <h2>Postep nauki</h2>
+        <p>Platforma moze byc rozszerzona o wyniki, poziomy i raporty dla nauczyciela.</p>
+    </article>
+</section>
+{% endblock %}
