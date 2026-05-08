@@ -12,7 +12,7 @@
     {% for course in courses %}
         <article class="course-card">
             <a href="{{ path('app_course_show', {slug: course.slug}) }}" class="course-image-link" aria-label="{{ course.title }}">
-                <span class="course-thumb course-thumb--{{ course.tone }}">
+                <span class="course-thumb course-thumb--{{ course.tone }}" style="--course-image: url('{{ asset(course.image) }}');">
                     <span class="course-thumb__label">Podglad</span>
                 </span>
             </a>

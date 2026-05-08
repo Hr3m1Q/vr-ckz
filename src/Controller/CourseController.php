@@ -27,17 +27,29 @@ final class CourseController extends AbstractController
     }
 
     /**
-     * @return list<array{slug: string, title: string, tone: string}>
+     * @return list<array{slug: string, title: string, tone: string, image: string}>
      */
     private function getCourses(): array
     {
         return [
-            ['slug' => 'mechanik', 'title' => 'Kurs mechanik', 'tone' => 'steel'],
-            ['slug' => 'elektryk', 'title' => 'Kurs elektryk', 'tone' => 'energy'],
-            ['slug' => 'elektronik', 'title' => 'Kurs elektronik', 'tone' => 'circuit'],
-            ['slug' => 'mechatronik', 'title' => 'Kurs mechatronik', 'tone' => 'hybrid'],
-            ['slug' => 'spawacz', 'title' => 'Kurs spawacz', 'tone' => 'weld'],
-            ['slug' => 'cnc', 'title' => 'Kurs operator CNC', 'tone' => 'precision'],
+            [
+                'slug' => 'technik-budowlanki',
+                'title' => 'Technik budownictwa',
+                'tone' => 'steel',
+                'image' => 'prev/cegy_2.png',
+            ],
+            [
+                'slug' => 'technik-mechanika',
+                'title' => 'Technik mechanik',
+                'tone' => 'precision',
+                'image' => 'prev/logo_samochod.png',
+            ],
+            [
+                'slug' => 'technik-elektryka',
+                'title' => 'Technik elektryk',
+                'tone' => 'energy',
+                'image' => 'prev/piorun_logo.png',
+            ],
         ];
     }
 }

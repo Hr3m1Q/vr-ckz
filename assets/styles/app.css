@@ -9,6 +9,7 @@
     --line: rgba(203, 182, 255, 0.26);
     --shadow-soft: 0 14px 36px rgba(27, 15, 48, 0.35);
     --shadow-glow: 0 0 24px rgba(203, 182, 255, 0.25);
+    --text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -175,12 +176,14 @@ h1 {
     font-size: clamp(1.9rem, 3.2vw, 3rem);
     line-height: 1.14;
     font-family: Orbitron, Inter, sans-serif;
+    text-shadow: var(--text-shadow);
 }
 
 .lead {
     color: var(--text-muted);
     line-height: 1.7;
     max-width: 56ch;
+    text-shadow: var(--text-shadow);
 }
 
 .hero-actions {
@@ -303,6 +306,7 @@ h1 {
 
 .section-heading p {
     color: var(--text-muted);
+    text-shadow: var(--text-shadow);
 }
 
 .course-grid {
@@ -333,28 +337,9 @@ h1 {
     border-bottom: 1px solid rgba(203, 182, 255, 0.2);
     position: relative;
     overflow: hidden;
-}
-
-.course-thumb::before,
-.course-thumb::after {
-    content: "";
-    position: absolute;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-}
-
-.course-thumb::before {
-    width: 68%;
-    height: 48%;
-    left: 12%;
-    top: 14%;
-}
-
-.course-thumb::after {
-    width: 44%;
-    height: 30%;
-    right: 9%;
-    bottom: 16%;
+    background-image: linear-gradient(180deg, rgba(15, 8, 26, 0.2), rgba(15, 8, 26, 0.7)), var(--course-image, var(--course-fallback));
+    background-size: cover;
+    background-position: center;
 }
 
 .course-thumb__label {
@@ -370,33 +355,34 @@ h1 {
 }
 
 .course-thumb--steel {
-    background: linear-gradient(145deg, #3d2a57 0%, #6a52a1 100%);
+    --course-fallback: linear-gradient(145deg, #3d2a57 0%, #6a52a1 100%);
 }
 
 .course-thumb--energy {
-    background: linear-gradient(145deg, #6f4095 0%, #bb78ff 100%);
+    --course-fallback: linear-gradient(145deg, #6f4095 0%, #bb78ff 100%);
 }
 
 .course-thumb--circuit {
-    background: linear-gradient(145deg, #2b1958 0%, #5f3fa6 100%);
+    --course-fallback: linear-gradient(145deg, #2b1958 0%, #5f3fa6 100%);
 }
 
 .course-thumb--hybrid {
-    background: linear-gradient(145deg, #4d2c73 0%, #845ec2 100%);
+    --course-fallback: linear-gradient(145deg, #4d2c73 0%, #845ec2 100%);
 }
 
 .course-thumb--weld {
-    background: linear-gradient(145deg, #40235f 0%, #9a61d2 100%);
+    --course-fallback: linear-gradient(145deg, #40235f 0%, #9a61d2 100%);
 }
 
 .course-thumb--precision {
-    background: linear-gradient(145deg, #29164a 0%, #6c45b6 100%);
+    --course-fallback: linear-gradient(145deg, #29164a 0%, #6c45b6 100%);
 }
 
 .course-card h2 {
     margin: 0;
     padding: 0.92rem 1rem 1rem;
     font-size: 1.03rem;
+    text-shadow: var(--text-shadow);
 }
 
 .course-card h2 a:hover {

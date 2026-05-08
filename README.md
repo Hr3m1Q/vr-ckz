@@ -2,6 +2,14 @@
 
 Nowoczesny landing + panel kursow dla projektu Centrum Ksztalcenia Zawodowego w VR.
 
+## Uruchomienie jednym kliknieciem (Windows)
+1. Zainstaluj Docker Desktop.
+2. Otworz folder projektu.
+3. Kliknij dwukrotnie `start.bat`.
+4. Otworz `http://localhost:8000/`.
+
+Zatrzymanie: uruchom `stop.bat`.
+
 ## Co jest w projekcie
 - strona glowna w klimacie VR,
 - rejestracja i logowanie (Doctrine + Symfony Security),
@@ -35,7 +43,7 @@ php bin/console doctrine:migrations:migrate -n
 symfony server:start
 
 # Opcja B: wbudowany serwer PHP
-php -S 127.0.0.1:8000 -t public
+php -S 127.0.0.1:8000 -t public public/router.php
 ```
 
 ## Adresy
